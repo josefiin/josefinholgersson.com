@@ -19,6 +19,11 @@ type PageBuilderProps = {
 const PageBuilder = ({ blocks, title, context = 'page' }: PageBuilderProps) => {
   if (!blocks || blocks.length === 0) return null;
 
+  // Första bilden syns direkt eller nästan direkt, så den laddas utan lazy loading
+  const firstImageIndex = blocks.findIndex((block) =>
+    ['fullWidthImage', 'imageTwoCol'].includes(block._type),
+  );
+
   return (
     <>
       {blocks.map((block, index) => {
@@ -94,6 +99,7 @@ const PageBuilder = ({ blocks, title, context = 'page' }: PageBuilderProps) => {
                 altText={block.alt || title || ''}
                 imgWidth={block.image.dimensions.width}
                 imgHeight={block.image.dimensions.height}
+                priority={index === firstImageIndex}
                 className={spacingClass}
               />
             ) : null;
@@ -104,6 +110,7 @@ const PageBuilder = ({ blocks, title, context = 'page' }: PageBuilderProps) => {
                 key={key}
                 imageLeft={block.imageLeft}
                 imageRight={block.imageRight}
+                priority={index === firstImageIndex}
                 className={spacingClass}
                 alt={block.alt}
               />

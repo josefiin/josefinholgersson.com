@@ -3,7 +3,8 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   /* config options here */
   images: {
-    qualities: [100, 75],
+    // 80 används av case-bilderna, 100 av projektkorten på startsidan
+    qualities: [100, 80, 75],
     remotePatterns: [
       {
         protocol: 'https',
