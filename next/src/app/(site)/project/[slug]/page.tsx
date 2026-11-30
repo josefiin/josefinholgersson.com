@@ -1,5 +1,5 @@
-import type { SanityDocument } from 'next-sanity';
 import { client } from '@/sanity/client';
+import { sanityFetch } from '@/sanity/live';
 import ContentWrapper from '@/components/ContentWrapper';
 import PageBuilder from '@/compositions/PageBuilder';
 
@@ -43,7 +43,8 @@ type CasePageType = { params: Promise<{ slug: string }> };
 
 const CasePage = async (props: CasePageType) => {
   const params = await props.params;
-  const caseData = await client.fetch<SanityDocument>(POST_QUERY, params);
+  // sanityFetch visar utkast i draft mode och publicerat innehåll annars
+  const { data: caseData } = await sanityFetch({ query: POST_QUERY, params });
 
   if (!caseData) return <div>Cannot find case.</div>;
 

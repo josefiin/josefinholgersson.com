@@ -5,4 +5,6 @@ export const client = createClient({
   dataset: 'production',
   apiVersion: '2024-01-01',
   useCdn: false,
+  // Stega slås bara på av sanityFetch i draft mode, studioUrl styr vart klick på texten leder
+  stega: { studioUrl: 'https://josefinholgersson-com.sanity.studio' },
 });

@@ -8,6 +8,7 @@ import ImageTwoCol from '@/compositions/ImageTwoCol';
 import HighlightText from '@/compositions/HighlightText';
 import Button from '@/components/Button';
 import ButtonSm from '@/components/ButtonSm';
+import { stegaClean } from 'next-sanity';
 
 type PageBuilderProps = {
   blocks: any[];
@@ -69,7 +70,8 @@ const PageBuilder = ({ blocks, title, context = 'page' }: PageBuilderProps) => {
                       <ButtonSm
                         key={link._key}
                         text={link.text}
-                        href={link.href}
+                        // Rensar dold stega-metadata i draft mode så att länken inte går sönder
+                        href={stegaClean(link.href)}
                         className="w-full md:w-auto"
                       />
                     ) : (
