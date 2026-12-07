@@ -24,7 +24,7 @@ const TextBlock = (props: TextBlockProps) => {
             components={{
               block: {
                 normal: ({ children }) => (
-                  <p className="mb-xs last:mb-0">{children}</p>
+                  <p className="mb-6 md:mb-8 last:mb-0">{children}</p>
                 ),
               },
             }}

@@ -19,6 +19,8 @@ const PAGE_QUERY = `*[_type == "page" && slug.current == $slug][0]{
     _type == "fullWidthImage" => {
       _type,
       alt,
+      showCaption,
+      caption,
       "image": image{
         "url": asset->url,
         "dimensions": asset->metadata.dimensions,
@@ -30,10 +32,16 @@ const PAGE_QUERY = `*[_type == "page" && slug.current == $slug][0]{
       "imageLeft": imageLeft{
         "url": asset->url,
         "dimensions": asset->metadata.dimensions,
+        alt,
+        showCaption,
+        caption,
       },
       "imageRight": imageRight{
         "url": asset->url,
         "dimensions": asset->metadata.dimensions,
+        alt,
+        showCaption,
+        caption,
       }
     }
   }

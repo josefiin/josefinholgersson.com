@@ -32,7 +32,7 @@ const ProjectCard = (props: ProjectCardProps) => {
             quality={100}
             className="w-full hover:scale-105 transition-transform duration-700 ease-in-out"
           />
-          <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 flex flex-wrap gap-2">
+          <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 flex flex-wrap-reverse gap-2">
             {props.tags.map((tag, index) => (
               <ProjectTag key={index} label={tag} />
             ))}

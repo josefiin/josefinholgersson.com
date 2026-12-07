@@ -1,5 +1,6 @@
 import {ImageIcon} from '@sanity/icons'
 import {defineType, defineField} from 'sanity'
+import {captionFields} from './captionFields'
 
 export const fullWidthImage = defineType({
   name: 'fullWidthImage',
@@ -18,6 +19,7 @@ export const fullWidthImage = defineType({
       type: 'string',
       title: 'Alt-text',
     }),
+    ...captionFields,
   ],
   preview: {
     select: {
