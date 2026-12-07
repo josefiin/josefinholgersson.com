@@ -99,6 +99,8 @@ const PageBuilder = ({ blocks, title, context = 'page' }: PageBuilderProps) => {
                 altText={block.alt || title || ''}
                 imgWidth={block.image.dimensions.width}
                 imgHeight={block.image.dimensions.height}
+                caption={block.caption}
+                showCaption={block.showCaption}
                 priority={index === firstImageIndex}
                 className={spacingClass}
               />

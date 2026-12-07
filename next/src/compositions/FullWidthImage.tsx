@@ -7,6 +7,8 @@ type FullWidthImageProps = {
   altText: string;
   imgWidth: number;
   imgHeight: number;
+  caption?: string;
+  showCaption?: boolean;
   priority?: boolean;
   className?: string;
 };
@@ -19,7 +21,7 @@ const FullWidthImage = (props: FullWidthImageProps) => {
   const classes = classNames('w-full mb-sm', props.className);
 
   return (
-    <div className={classes}>
+    <figure className={classes}>
       <Image
         loader={sanityImageLoader}
         src={props.imageSrc}
@@ -31,7 +33,12 @@ const FullWidthImage = (props: FullWidthImageProps) => {
         priority={props.priority}
         className="w-full"
       />
-    </div>
+      {props.showCaption && props.caption && (
+        <figcaption className="text-sm md:text-base mt-2 md:mt-3">
+          {props.caption}
+        </figcaption>
+      )}
+    </figure>
   );
 };
 

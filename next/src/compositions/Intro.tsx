@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { PortableText } from 'next-sanity';
+import { PortableText, stegaClean } from 'next-sanity';
 import { PropsWithChildren } from 'react';
 
 type IntroProps = PropsWithChildren<{
@@ -27,6 +27,18 @@ const Intro = (props: IntroProps) => {
               block: {
                 normal: ({ children }) => (
                   <p className="mb-xs last:mb-0">{children}</p>
+                ),
+              },
+              marks: {
+                // Länkar i ingressen leder ut från portfolion, så de öppnas i ny flik
+                link: ({ value, children }) => (
+                  <a
+                    href={stegaClean(value?.href)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {children}
+                  </a>
                 ),
               },
             }}
